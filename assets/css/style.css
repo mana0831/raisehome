@@ -2,43 +2,320 @@
 /* ==========================================================================
   Global
 ========================================================================== */
+/* Fonts
+  ----------------------------------------------------------------- */
+/* 共通mixin
+----------------------------------------------------------------- */
+/* variables
+  ----------------------------------------------------------------- */
 /* ==========================================================================
   Foundation
 ========================================================================== */
-/* base
-  ----------------------------------------------------------------- */
 :root {
-  --color-Black: #333333;
-  --color-Gray: #55504A;
-  --color-White: #ffffff;
-  --color-Orange: #F7B000;
+  color-scheme: light;
+  --color-black: #333333;
+  --color-gray: #55504A;
+  --color-white: #ffffff;
+  --color-orange: #F7B000;
+  --color-main: var(--color-gray);
+  --color-main-hover: var(--color-orange);
+  --line-height-none: 1;
+  --fs-base: clamp(0.875rem, 0.8309859155rem + 0.1877934272vw, 1rem);
+  --lh-base: 1.6;
+  --fs-sm: clamp(0.8125rem, 0.7904929577rem + 0.0938967136vw, 0.875rem);
+  --lh-sm: 1.6;
+  --transition-default: 0.4s;
+  --transition-fast: 0.2s;
+  --transition-slow: 0.6s;
+  --transition-hamburger: 0.3s;
+  --transition-nav: 0.6s;
+  --header-height: 64px;
+  --layout-scroll-offset: 20px;
+  --layout-scroll-padding-top: calc(var(--header-height) + var(--layout-scroll-offset));
+}
+@media (width < 768px) {
+  :root {
+    --header-height: 56px;
+    --layout-scroll-offset: 20px;
+  }
 }
 
+/*! @acab/reset.css */
 *,
-::after,
-::before {
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
-img {
-  max-width: 100%;
-  height: auto;
+:where([hidden]:not([hidden=until-found])) {
+  display: none !important;
 }
 
-body {
-  color: var(--color-Gray);
+:where(html) {
+  -webkit-text-size-adjust: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(html:focus-within) {
+    scroll-behavior: smooth;
+  }
+}
+:where(body) {
+  line-height: 1.5;
+  font-family: system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(input, button, textarea, select) {
+  font: inherit;
+  color: inherit;
+}
+
+:where(textarea) {
+  resize: vertical;
+  resize: block;
+}
+
+:where(button, label, select, summary, [role=button], [role=option]) {
+  cursor: pointer;
+}
+
+:where(:disabled) {
+  cursor: not-allowed;
+}
+
+:where(label:has(> input:disabled), label:has(+ input:disabled)) {
+  cursor: not-allowed;
+}
+
+:where(button) {
+  border-style: solid;
+}
+
+:where(a) {
+  text-underline-offset: 0.2ex;
+}
+
+:where(ul, ol) {
+  list-style: none;
+}
+
+:where(img, svg, video, canvas, audio, iframe, embed, object) {
+  display: block;
+}
+
+:where(img, picture, svg) {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+:where(p, h1, h2, h3, h4, h5, h6) {
+  overflow-wrap: break-word;
+}
+
+:where(h1, h2, h3) {
+  line-height: calc(1em + 0.5rem);
+}
+
+:where(hr) {
+  border: none;
+  border-block-start: 1px solid;
+  color: inherit;
+  block-size: 0;
+  overflow: visible;
+}
+
+:where(:focus-visible) {
+  outline: 2px solid var(--focus-color, Highlight);
+  outline-offset: 2px;
+}
+
+:where(.visually-hidden:not(:focus, :active, :focus-within, .not-visually-hidden)) {
+  clip-path: inset(50%) !important;
+  block-size: 1px !important;
+  inline-size: 1px !important;
+  overflow: hidden !important;
+  position: absolute !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/*! uaplus.css version 0.3.1 */
+@layer {
+  *,
+  *::after,
+  *::before {
+    box-sizing: border-box;
+  }
+  :focus-visible {
+    outline-offset: 3px;
+  }
+  html {
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+  }
+  html {
+    line-height: 1.5;
+  }
+  h1 {
+    font-size: 2em;
+    margin-block: 0.67em;
+  }
+  abbr[title] {
+    cursor: help;
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+  }
+  @media (forced-colors: active) {
+    mark {
+      color: HighlightText;
+      background-color: Highlight;
+    }
+  }
+  audio,
+  iframe,
+  img,
+  svg,
+  video {
+    max-block-size: 100%;
+    max-inline-size: 100%;
+  }
+  fieldset {
+    min-inline-size: 0;
+  }
+  label:has(+ :where(input:not([type=radio], [type=checkbox]), select, textarea)) {
+    display: block;
+  }
+  textarea:not([rows]) {
+    min-block-size: 6em;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+    font-size: inherit;
+  }
+  [type=search] {
+    -webkit-appearance: textfield;
+  }
+  @supports (-webkit-touch-callout: none) {
+    [type=search] {
+      border: 1px solid -apple-system-secondary-label;
+      background-color: canvas;
+    }
+  }
+  input:where([type=tel], [type=url], [type=email], [type=number]):not(:placeholder-shown) {
+    direction: ltr;
+  }
+  table {
+    border-collapse: collapse;
+  }
+  dialog::backdrop {
+    background: oklch(0% 0 0deg / 0.3);
+  }
+  dialog,
+  [popover],
+  dialog::backdrop {
+    opacity: 0;
+    transition: opacity 150ms ease-out, display 150ms allow-discrete, overlay 150ms allow-discrete;
+  }
+  dialog[open],
+  :popover-open,
+  dialog[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    dialog[open],
+    :popover-open,
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+  [hidden]:not([hidden=until-found]) {
+    display: none !important;
+  }
+  summary {
+    cursor: default;
+  }
+  iframe {
+    border: none;
+  }
+  @supports (position-area: end) {
+    [popover] {
+      margin: 0;
+      position-area: end span-end;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
+  }
+}
+/* base
+  ----------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--layout-scroll-padding-top);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+:where(body) {
   font-family: "Noto Sans JP", sans-serif;
   font-style: normal;
-  line-height: normal;
   font-weight: 400;
-  margin: 0;
-  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "palt";
+  color: var(--color-gray);
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+}
+
+:where(a) {
+  text-underline-offset: 0.8ex;
+  text-decoration-thickness: 1px;
+  color: var(--color-main);
+  transition: 0.3s;
+}
+:where(a):focus-visible {
+  color: var(--color-main-hover);
+}
+@media (any-hover: hover) {
+  :where(a):hover {
+    color: var(--color-main-hover);
+  }
+}
+
+:where(img) {
+  max-width: 100%;
+  height: auto;
+  vertical-align: top;
 }
 
 body.is-fixed {
-  overflow: hidden;
   position: fixed;
-  width: 100%;
+  overflow: hidden;
+  inline-size: 100%;
+  block-size: 100vh;
+}
+
+.skip-link {
+  display: block;
+  margin: -1px;
+  inline-size: 1px;
+  block-size: 1px;
+  background: var(--color-white);
+  line-height: 1.5;
+  text-align: center;
+  overflow: hidden;
+}
+.skip-link:focus {
+  inline-size: auto;
+  block-size: auto;
+  margin: 0;
 }
 
 /* ==========================================================================
@@ -79,23 +356,23 @@ body.is-fixed {
   transform: translateY(0);
   transition: opacity 0.4s ease, transform 0.4s ease;
 }
-@media screen and (max-width: 834px) {
+@media (width < 1024px) {
   .l-header__logo {
     margin-left: 27px;
   }
 }
-@media screen and (max-width: 768px) {
+@media (width < 768px) {
   .l-header__logo {
     margin-left: 20px;
   }
 }
-@media screen and (max-width: 375px) {
+@media (width < 376px) {
   .l-header__logo {
     width: 228.667px;
     height: 25.2px;
   }
 }
-@media screen and (max-width: 319px) {
+@media (width < 321px) {
   .l-header__logo {
     flex-shrink: 1;
     margin: 0 8px;
@@ -112,7 +389,7 @@ body.is-fixed {
 .l-header-nav {
   display: block;
 }
-@media screen and (max-width: 768px) {
+@media (width < 768px) {
   .l-header-nav {
     position: fixed;
     top: 0;
@@ -136,7 +413,7 @@ body.is-fixed {
   margin: 0;
   list-style: none;
 }
-@media screen and (max-width: 768px) {
+@media (width < 768px) {
   .l-header-nav__list {
     flex-direction: column;
     row-gap: 8px;
@@ -146,17 +423,16 @@ body.is-fixed {
 .l-header-nav__item {
   margin: 0;
 }
-@media screen and (max-width: 768px) {
+@media (width < 768px) {
   .l-header-nav__item {
     width: 172px;
   }
 }
 .l-header-nav__link {
   display: block;
-  color: var(--color-Gray);
+  color: var(--color-gray);
   font-family: "Noto Sans JP", sans-serif;
   font-style: normal;
-  line-height: normal;
   font-weight: 400;
   font-size: 16px;
   line-height: 1.625;
@@ -165,7 +441,7 @@ body.is-fixed {
   text-align: center;
   padding: 19px 20px;
 }
-@media screen and (max-width: 768px) {
+@media (width < 768px) {
   .l-header-nav__link {
     font-size: 18px;
     line-height: 1.5;
@@ -174,15 +450,15 @@ body.is-fixed {
   }
 }
 .l-header-nav__link:hover {
-  background-color: var(--color-White);
+  background-color: var(--color-white);
   transition: all 0.3s ease;
 }
 .l-header-nav__link--contact {
-  background-color: var(--color-Gray);
-  color: var(--color-White);
+  background-color: var(--color-gray);
+  color: var(--color-white);
 }
 .l-header-nav__link--contact:hover {
-  background-color: var(--color-Orange);
+  background-color: var(--color-orange);
 }
 
 .l-wrapper {
@@ -206,10 +482,10 @@ body.is-fixed {
   justify-content: center;
   align-items: center;
   border: none;
-  background-color: var(--color-Gray);
+  background-color: var(--color-gray);
   z-index: 3;
 }
-@media screen and (max-width: 768px) {
+@media (width < 768px) {
   .c-hamburger-button {
     display: block;
   }
@@ -217,7 +493,7 @@ body.is-fixed {
 .c-hamburger-button__line {
   position: relative;
   font-size: 0;
-  background-color: var(--color-White);
+  background-color: var(--color-white);
   display: block;
   width: 100%;
   height: 2px;
@@ -225,7 +501,7 @@ body.is-fixed {
 .c-hamburger-button__line::before, .c-hamburger-button__line::after {
   content: "";
   position: absolute;
-  background-color: var(--color-White);
+  background-color: var(--color-white);
   display: block;
   left: 0;
   width: 100%;
@@ -254,7 +530,7 @@ body.is-fixed {
   Project
 ========================================================================== */
 .p-home {
-  background-color: var(--color-White);
+  background-color: var(--color-white);
 }
 .p-home-main-visual {
   position: relative;
@@ -262,7 +538,7 @@ body.is-fixed {
   width: 100%;
   overflow: hidden;
 }
-@media screen and (max-width: 834px) {
+@media (width < 1024px) {
   .p-home-main-visual {
     height: 835px;
   }
@@ -299,13 +575,13 @@ body.is-fixed {
   bottom: 25px;
 }
 .p-home-main-visual .swiper-pagination-bullet {
-  background-color: var(--color-White);
+  background-color: var(--color-white);
   opacity: 1;
   height: 10px;
   width: 10px;
 }
 .p-home-main-visual .swiper-pagination-bullet-active {
-  background-color: var(--color-Gray);
+  background-color: var(--color-gray);
 }
 .p-home-main-visual__title-box {
   position: absolute;
@@ -313,7 +589,7 @@ body.is-fixed {
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 1;
-  border: 1px solid var(--White, #FFF);
+  border: 1px solid var(--color-white, #FFF);
   background: rgba(255, 255, 255, 0.7);
   padding: 10px 40px 16px 40px;
   max-width: 515px;
@@ -324,9 +600,8 @@ body.is-fixed {
   position: relative;
   font-family: "Noto Sans JP", sans-serif;
   font-style: normal;
-  line-height: normal;
   font-weight: 400;
-  color: var(--color-Gray);
+  color: var(--color-gray);
   font-size: 48px;
   line-height: 1.4791666667;
   font-weight: 700;
@@ -352,17 +627,16 @@ body.is-fixed {
   z-index: 1;
 }
 .p-home-main-visual__scroll span {
-  color: var(--color-White);
+  color: var(--color-white);
   font-family: "Gruppo", sans-serif;
   font-style: normal;
-  line-height: normal;
   font-weight: 400;
   font-size: 28px;
   font-weight: 400;
 }
 .p-home-main-visual__scroll::before {
   animation: scroll 2s infinite;
-  background-color: var(--color-White);
+  background-color: var(--color-white);
   top: 31px;
   content: "";
   height: 160px;
@@ -374,7 +648,7 @@ body.is-fixed {
   z-index: 2;
 }
 .p-home-main-visual__scroll::after {
-  background-color: var(--color-White);
+  background-color: var(--color-white);
   opacity: 0.4;
   top: 31px;
   content: "";

@@ -24,7 +24,6 @@ PDFLOCSS
 ├── global
 │   ├── _color.scss
 │   ├── _font.scss
-│   ├── _function.scss
 │   ├── _mixin.scss
 │   └── _variables.scss
 ├── layout

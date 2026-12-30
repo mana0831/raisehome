@@ -1,3 +1,29 @@
-@use "sass:map";
+/* variables
+  ----------------------------------------------------------------- */
+// （Sass変数のみ・CSS出力なし）
+// 秒数・色・コンテンツ幅は _root.scss の CSS 変数を正とする。
 
+// $domain: '';
+// $my-theme: '';
+// $assets-path: '#{$domain}/app/themes/#{$my-theme}/assets';
+
+
+// -------------------------------------------------------------
+//  transition ショートハンド
+//  a タグ用デフォルト（レイアウトシフトを起こさない安全な4プロパティ）
+// -------------------------------------------------------------
+$hover-transition:
+  color var(--transition-default) ease,
+  background-color var(--transition-default) ease,
+  box-shadow var(--transition-default) ease,
+  outline var(--transition-default) ease;
+
+// opacity: var(--opacity-default);
+// transition: opacity var(--transition-default) ease;
+$hover-transition-opacity: opacity var(--transition-default) ease;
+
+// -------------------------------------------------------------
+//  その他
+// -------------------------------------------------------------
 $hover-transition: .3s;
+$opacity-08: 0.8;

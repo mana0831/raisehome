@@ -1,44 +1,67 @@
 @use "sass:map";
-@use "../global" as g;
-
-/* ==========================================================================
-  Foundation
-========================================================================== */
-
-// サイト全体のベースを記述
-// 基本的には。初期構築時以外編集しない
+@use "../global/index" as g;
 
 /* base
   ----------------------------------------------------------------- */
-:root {
-  --color-Black: #333333;
-  --color-Gray: #55504A;
-  --color-White: #ffffff;
-  --color-Orange: #F7B000;
+html {
+  // アンカーリンク用のスムーススクロール。
+  // 注意：JSの scrollTo にも既定値として効くため、
+  // JS側でスクロールするときは必ず behavior を明示すること
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--layout-scroll-padding-top);
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
 }
 
-
-*,
-::after,
-::before {
-  box-sizing: border-box;
+:where(body) {
+  @include g.NotoSansJP;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "palt";
+  color: var(--color-gray);
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
 }
 
-img {
+:where(a) {
+  text-underline-offset: 0.8ex;
+  text-decoration-thickness: 1px;
+  color: var(--color-main);
+  transition: g.$hover-transition;
+
+  @include g.hover {
+    color: var(--color-main-hover);
+  }
+}
+
+:where(img) {
   max-width: 100%;
   height: auto;
-}
-
-body {
-  color: var(--color-Gray);
-  @include g.font-noto-sans-serif;
-  margin: 0;
-  padding: 0;
+  vertical-align: top;
 }
 
 // ハンバーガーメニュー表示時のスクロール防止
 body.is-fixed {
-  overflow: hidden;
   position: fixed;
-  width: 100%;
+  overflow: hidden;
+  inline-size: 100%;
+  block-size: 100vh;
+}
+
+.skip-link {
+  display: block;
+  margin: -1px;
+  inline-size: 1px;
+  block-size: 1px;
+  background: var(--color-white);
+  line-height: 1.5;
+  text-align: center;
+  overflow: hidden;
+
+  &:focus {
+    inline-size: auto;
+    block-size: auto;
+    margin: 0;
+  }
 }

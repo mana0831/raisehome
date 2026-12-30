@@ -1,0 +1,425 @@
+/*! @acab/reset.css */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:where([hidden]:not([hidden='until-found'])) {
+  display: none !important;
+}
+
+:where(html) {
+  -webkit-text-size-adjust: none;
+  // color-scheme: dark light;
+}
+
+// @supports not (min-block-size: 100dvb) {
+//   :where(html) {
+//     block-size: 100%;
+//   }
+// }
+
+@media (prefers-reduced-motion: no-preference) {
+	:where(html:focus-within) {
+		scroll-behavior: smooth;
+	}
+}
+
+:where(body) {
+  // position: sticky やフッターの下端固定を使うと、不具合の原因になるので、block-size: 100% は使わない。
+  // block-size: 100%;
+  // block-size: 100dvb;
+  line-height: 1.5;
+  font-family: system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(input, button, textarea, select) {
+  font: inherit;
+  color: inherit;
+}
+
+:where(textarea) {
+  resize: vertical;
+  resize: block;
+}
+
+:where(button, label, select, summary, [role='button'], [role='option']) {
+  cursor: pointer;
+}
+
+:where(:disabled) {
+  cursor: not-allowed;
+}
+
+:where(label:has(> input:disabled), label:has(+ input:disabled)) {
+  cursor: not-allowed;
+}
+
+:where(button) {
+  border-style: solid;
+}
+
+:where(a) {
+  text-underline-offset: 0.2ex;
+}
+
+:where(ul, ol) {
+  list-style: none;
+}
+
+:where(img, svg, video, canvas, audio, iframe, embed, object) {
+  display: block;
+}
+
+:where(img, picture, svg) {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+:where(p, h1, h2, h3, h4, h5, h6) {
+  overflow-wrap: break-word;
+}
+
+:where(h1, h2, h3) {
+  line-height: calc(1em + 0.5rem);
+}
+
+:where(hr) {
+  border: none;
+  border-block-start: 1px solid;
+  color: inherit;
+  block-size: 0;
+  overflow: visible;
+}
+
+:where(:focus-visible) {
+  outline: 2px solid var(--focus-color, Highlight);
+  outline-offset: 2px;
+}
+
+:where(.visually-hidden:not(:focus, :active, :focus-within, .not-visually-hidden)) {
+  clip-path: inset(50%) !important;
+  block-size: 1px !important;
+  inline-size: 1px !important;
+  overflow: hidden !important;
+  position: absolute !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/*! uaplus.css version 0.3.1 */
+
+// Wrapping everything in an anonymous layer ensures that selectors
+// in UA+ have the lowest specificty or the highest when using
+// !important.
+@layer {
+
+  // Different box model
+  // 異なるボックスモデル
+  //
+  // We use the traditional box model, where the padding and border
+  // of the element is drawn inside and not outside the specified
+  // width and height. That makes combining relative and absolute
+  // units in properties like <code>inline-size</code> and
+  // <code>block-size</code> easier.
+  //
+  // ここでは、要素のパディングやボーダーが、指定された
+  // 幅や高さの外側ではなく内側に描画される、従来のボックスモデルを採用しています。
+  // これにより、<code>inline-size</code>や
+  // <code>block-size</code>といったプロパティにおいて、
+  // 相対単位と絶対単位を組み合わせるのが容易になります。
+  //
+  // See https://en.wikipedia.org/wiki/CSS_box_model
+  *,
+  *::after,
+  *::before {
+    box-sizing: border-box;
+  }
+
+  // Improve focus styles
+  // フォーカススタイルを改善する
+  //
+  // Add spacing between content and its focus outline.
+  // コンテンツとフォーカス時のアウトラインの間にスペースを追加します。
+  :focus-visible {
+    outline-offset: 3px;
+  }
+
+  // Disable text size adjustment
+  // テキストのサイズ調整を無効にする
+  //
+  // To improve readability on non-mobile optimized websites, browsers
+  // like mobile Safari increase the default font size when you switch
+  // a website from portrait to landscape. We don't want that for our
+  // optimized sites.
+  // スマホに最適化されていないWebサイトでの読みやすさを改善するために、モバイルSafariなどのブラウザはWebサイトを縦から横に切り替えたときにデフォルトのフォントサイズを大きくします。最適化されたWebサイトではどの動作を望んでいません。
+  //
+  // See https://kilianvalkhof.com/2022/css-html/your-css-reset-needs-text-size-adjust-probably/
+  html {
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+  }
+
+  // Increase line height
+  // 行間を広げる
+  //
+  // Long paragraphs are easier to read if the line height is higher.
+  // 長い段落は行間を広くすると読みやすくなります。
+  html {
+    line-height: 1.5;
+  }
+
+  // Add scrollbar gutter
+  // スクロールバーのガターを追加する
+  //
+  // Prevent the page from “jumping” when switching from a long to a short page.
+  // 長いページから短いページに切り替える際に、ページがジャンプするのを防ぎます。
+  // html {
+  //   scrollbar-gutter: stable;
+  // }
+
+  // * Remove UA styles for h1s nested in sectioning content
+  // * セクショニングコンテンツ内にあるh1要素のUAスタイルを削除します。
+  // *
+  // * Nesting h1s in section, articles, etc., shouldn't influence the
+  // * styling of the heading since nesting doesn't influence
+  // * semantics either.
+  //  * sectionやarticleなどでh1要素をネストしてもセマンティックには影響しないため、見出しのスタイルには影響しません。
+  // *
+  // * See https://github.com/whatwg/html/issues/7867#issuecomment-2632395167
+  // * See https://github.com/whatwg/html/pull/11102
+  // * See https://html.spec.whatwg.org/#sections-and-headings
+  h1 {
+    font-size: 2em;
+    margin-block: 0.67em;
+  }
+
+  // Improve abbreviations with titles
+  // title付きの略語を改善する
+  //
+  // The abbr element with the title isn't helpful regarding
+  // accessibility because support is inconsistent, and it's only
+  // accessible to some users. Still, it's commonly used.
+  // This rule shows a dotted underline on abbreviations in all
+  // browsers (there's a bug in Safari) and changes the cursor.
+  // title付きのabbr要素はブラウザのサポートに一貫性がなく、一部のユーザーにしかアクセシブルでないため、アクセシビリティの観点からあまり役に立ちません。それでも一般的にはよく使用されています。
+  // このルールは、すべてのブラウザで略語に点線の下線を表示し（Safariにはバグがあります）、カーソルを変更します。
+  //
+  // See https://adrianroselli.com/2024/01/using-abbr-element-with-title-attribute.html
+  abbr[title] {
+    cursor: help;
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+  }
+
+  // Optimize mark element in Forced Colors Mode
+  // 強制カラーモード（forced-colors）でmark要素を最適化する
+  //
+  // The colors of the mark element don't change in Forced Colors Mode,
+  // which can be problematic. Use system colors instead.
+  // forced-colorsがacritveの強制カラーモード時はmark要素のカラーが変化しないため、問題が発生する可能性があります。代わりにシステムカラーを使用します。
+  //
+  // See https://adrianroselli.com/2017/12/tweaking-text-level-styles.html#MarkWHCM
+  @media (forced-colors: active) {
+    mark {
+      color: HighlightText;
+      background-color: Highlight;
+    }
+  }
+
+  // Avoid overflow caused by embedded content
+  // 埋め込みコンテンツによるオーバーフローを回避する
+  //
+  // Ensure that embedded content (audio, video, images, etc.)
+  // doesn't overflow its container.
+  // 埋め込みコンテンツ（音声、動画、画像など）がコンテナからはみ出さないようにします。
+  audio,
+  iframe,
+  img,
+  svg,
+  video {
+    max-block-size: 100%;
+    max-inline-size: 100%;
+  }
+
+  // Prevent fieldsets from causing overflow
+  // fieldsetによるオーバーフローを防止する
+  //
+  // Reset the default `min-inline-size: min-content` to prevent
+  // children from stretching fieldsets
+  // デフォルトのmin-inline-size: min-contentをリセットして、子要素によるfieldsetの拡張を防止します。
+  //
+  // See https://github.com/twbs/bootstrap/issues/12359
+  // and https://html.spec.whatwg.org/multipage/#the-fieldset-and-legend-elements
+  fieldset {
+    min-inline-size: 0;
+  }
+
+  // Turn labels into block elements
+  // ラベルをブロック要素にする
+  //
+  // Labels for inputs, selects, and textarea should be block
+  // elements.
+  // input, select, textareaのlabel要素をブロック要素にします。
+  label:has(+ :where(input:not([type="radio"], [type="checkbox"]), select, textarea)) {
+    display: block;
+  }
+
+  // Increase the block-size of textareas
+  // textareaのブロックサイズを大きくする
+  //
+  // The default height of textareas is small. We increase it a bit.
+  // テキストエリアのデフォルトの高さは小さいので、少し大きくします。
+  textarea:not([rows]) {
+    min-block-size: 6em;
+  }
+
+  // Inherit font styling in form elements
+  // フォーム要素のフォントスタイルを継承する
+  //
+  // buttons, inputs, selects, and textarea should have the same font
+  // family and size as the rest of the page.
+  // button, input, select, textareaのfont-familyとfont-sizeは、ページの他の部分と同じにします。
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+    font-size: inherit;
+  }
+
+  // Normalize search input styles
+  // 検索入力のスタイルを正規化する
+  //
+  // Remove the rounded corners of search inputs on macOS and IOS
+  // and normalize the background color
+  // macOSおよびiOSの検索入力の角丸を削除し、背景色を正規化します。
+  [type="search"] {
+    -webkit-appearance: textfield;
+  }
+
+  // iOS only
+  @supports (-webkit-touch-callout: none) {
+    [type="search"] {
+      border: 1px solid -apple-system-secondary-label;
+      background-color: canvas;
+    }
+  }
+
+  // Maintain direction in some input types
+  // 一部の入力欄で方向を維持する
+  //
+  // Some input types should remain left-aligned in right-to-left
+  // languages,but only if the value isn't empty because the
+  // placeholder should be right-aligned.
+  // 右から左に記述する言語では一部の入力欄は左揃えのままにする必要がありますが、プレースホルダは右揃えにする必要があるため、値が空でない場合のみに限ります。
+  //
+  // See https://rtlstyling.com/posts/rtl-styling#form-inputs
+  input:where([type="tel"], [type="url"], [type="email"], [type="number"]):not(:placeholder-shown) {
+    direction: ltr;
+  }
+
+  // Improve table styling
+  // 表のスタイルを改善する
+  //
+  // With the default styling, tables are hard to scan. These rules
+  // add padding and collapsed borders.
+  // デフォルトのスタイル設定では表が見づらいため、paddingと折り返し境界線を追加します。
+  table {
+    border-collapse: collapse;
+    // border: 1px solid;
+  }
+
+  // th,
+  // td {
+  //   border: 1px solid;
+  //   padding: 0.25em 0.5em;
+  //   vertical-align: top;
+  // }
+
+  // Fading dialogs
+  // ダイアログのフェードイン
+  //
+  // Add fade in and fade out transitions for the dialog element
+  // and backdrops
+  // ダイアログ要素と背景にフェードインとフェードアウトのトランジションを追加します。
+  dialog::backdrop {
+    background: oklch(0% 0 0 / 0.3);
+  }
+
+  dialog,
+  [popover],
+  dialog::backdrop {
+    opacity: 0;
+    transition: opacity 150ms ease-out, display 150ms allow-discrete,
+      overlay 150ms allow-discrete;
+  }
+
+  dialog[open],
+  :popover-open,
+  dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+
+    dialog[open],
+    :popover-open,
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  // Increase specificity of [hidden]
+  // [hidden]の詳細度を向上させる
+  //
+  // Make it harder to accidentally unhide elements with the
+  // [hidden] attribute while still maintaining the until-found
+  // functionality.
+  // [hidden]属性を持つ要素が誤って非表示解除されにくくなり、同時に見つかるまでの機能が維持されます。
+  [hidden]:not([hidden="until-found"]) {
+    display: none !important;
+  }
+
+  // Turn images into block elements
+  // 画像をブロック要素に変換する
+  // img {
+  // 	display: block;
+  // }
+
+  // Change cursor of <summary>
+  // <summary> のカーソルを変更する
+  //
+  // By default, only the ::marker inside the summary uses the
+  // default cursor.
+  // デフォルトでは、サマリー内の ::marker のみが
+  // デフォルトのカーソルを使用します。
+  summary {
+    cursor: default;
+  }
+
+  // Remove the default border from iframes
+  // iframeのデフォルトの枠線を削除する
+  iframe {
+    border: none;
+  }
+
+
+  // By default popovers look like modals without a backdrop.
+  // This makes use of the implicit anchor in popvers to position
+  // it closely to the trigger.
+  // デフォルトでは、ポップオーバーは背景のないモーダルウィンドウのように表示されます。
+  // これにより、ポップオーバー内の暗黙のアンカーが利用され、
+  // トリガーのすぐ近くに配置されます。
+  @supports(position-area: end) {
+    [popover] {
+      margin: 0;
+      position-area: end span-end;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
+  }
+}

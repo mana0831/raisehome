@@ -2,7 +2,7 @@
 @use "../../global" as g;
 
 .p-home {
-  background-color: var(--color-White);
+  background-color: var(--color-white);
 
   // .p-home__section
   &__section {
@@ -16,7 +16,7 @@
   width: 100%;
   overflow: hidden;
 
-  @include g.mq(md, max) {
+  @include g.mq(lg, max) {
     height: 835px;
   }
 
@@ -58,14 +58,14 @@
   }
 
   .swiper-pagination-bullet {
-    background-color: var(--color-White);
+    background-color: var(--color-white);
     opacity: 1;
     height: 10px;
     width: 10px;
   }
 
   .swiper-pagination-bullet-active {
-    background-color: var(--color-Gray);
+    background-color: var(--color-gray);
   }
 
   // p-home-main-visual__title-box
@@ -75,7 +75,7 @@
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 1;
-    border: 1px solid var(--White, #FFF);
+    border: 1px solid var(--color-white, #FFF);
     background: rgba(255, 255, 255, 0.70);
     padding: 10px 40px 16px 40px;
     max-width: 515px;
@@ -86,8 +86,8 @@
   // p-home-main-visual__title
   &__title {
     position: relative;
-    @include g.font-noto-sans-serif;
-    color: var(--color-Gray);
+    @include g.NotoSansJP;
+    color: var(--color-gray);
     font-size: 48px;
     line-height: calc((142/2)/48);
     font-weight: 700;
@@ -115,7 +115,7 @@
     z-index: 1;
 
     span {
-      color: var(--color-White);
+      color: var(--color-white);
       @include g.font-gruppo;
       font-size: 28px;
       font-weight: 400;
@@ -123,7 +123,7 @@
 
     &::before {
       animation: scroll 2s infinite;
-      background-color: var(--color-White);
+      background-color: var(--color-white);
       top: 31px;
       content: "";
       height: 160px;
@@ -136,7 +136,7 @@
     }
 
     &::after {
-      background-color: var(--color-White);
+      background-color: var(--color-white);
       opacity: 0.4;
       top: 31px;
       content: "";
