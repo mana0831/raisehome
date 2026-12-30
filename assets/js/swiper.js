@@ -3,9 +3,11 @@ export function initSwiper() {
   const swiper = new Swiper('.swiper', {
     // Optional parameters
     // direction: 'vertical'
-    slidesPerView: 1,
-    effect: 'fade',
     loop: true,
+    parallax: true,
+    slidesPerView: 1,
+    // effect: 'fade',
+    speed: 1500,
     autoplay: {
       delay: 3000,
     },
@@ -15,17 +17,6 @@ export function initSwiper() {
       el: '.swiper-pagination',
       typeof: 'bullets',
       clickable: true,
-    },
-
-    // Navigation arrows
-    navigation: {
-      nextEl: '.swiper-button-next',
-      prevEl: '.swiper-button-prev',
-    },
-
-    // And if we need scrollbar
-    scrollbar: {
-      el: '.swiper-scrollbar',
     },
   });
 }

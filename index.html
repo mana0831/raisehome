@@ -27,8 +27,8 @@
   <!-- フォント -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Gruppo&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gruppo&family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+
 
   <!-- ファビコン -->
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -57,39 +57,59 @@
           <li class="l-header-nav__item"><a class="l-header-nav__link l-header-nav__link--contact" href="/contact/">お問い合わせ</a></li>
         </ul>
       </nav>
-
     </div>
   </header>
 
   <main class="l-main">
     <div class="p-home-main-visual">
-      <div class="p-home-main-visual__inner">
         <!-- Slider main container -->
         <div class="swiper">
           <!-- Additional required wrapper -->
           <div class="swiper-wrapper">
             <!-- Slides -->
-            <div class="swiper-slide"><img src="/assets/images/top/slideshow/slide01.png" alt="" width="2880" height="1670"></div>
-            <div class="swiper-slide"><img src="/assets/images/top/slideshow/slide02.png" alt="" width="2880" height="1670"></div>
-            <div class="swiper-slide"><img src="/assets/images/top/slideshow/slide03.png" alt="" width="2880" height="1670"></div>
-            ...
+            <div class="swiper-slide">
+              <div class="swiper-img" data-swiper-parallax-x="70%">
+                <img src="/assets/images/top/slideshow/slide01.png" alt="" width="2880" height="1670"></div>
+              </div>
+            <div class="swiper-slide">
+              <div class="swiper-img" data-swiper-parallax-x="70%">
+                <img src="/assets/images/top/slideshow/slide02.png" alt="" width="2880" height="1670"></div>
+              </div>
+            <div class="swiper-slide">
+              <div class="swiper-img" data-swiper-parallax-x="70%">
+                <img src="/assets/images/top/slideshow/slide03.png" alt="" width="2880" height="1670">
+              </div>
+            </div>
           </div>
           <!-- If we need pagination -->
           <div class="swiper-pagination"></div>
-
-          <!-- If we need navigation buttons -->
-          <div class="swiper-button-prev"></div>
-          <div class="swiper-button-next"></div>
-
-          <!-- If we need scrollbar -->
-          <div class="swiper-scrollbar"></div>
         </div>
 
+        <div class="p-home-main-visual__title-box">
+          <h1 class="p-home-main-visual__title">未来と暮らしを<br>豊かにする家づくり</h1>
+        </div>
+
+        <div class="p-home-main-visual__scroll">
+          <span>Scroll</span>
+        </div>
+    </div>
 
 
-        <h1 class="main-visual__title">未来と暮らしを<br>豊かにする家づくり</h1>
+
+    <div class="p-home__section">
+      <div class="p-home-service">
+        <h2>SERVICE</h2>
       </div>
     </div>
+    <div class="p-home__section">
+      <div class="p-home-service">
+        <h2>SERVICE</h2>
+      </div>
+    </div>
+
+
+
+
   </main>
 </body>
 </html>
