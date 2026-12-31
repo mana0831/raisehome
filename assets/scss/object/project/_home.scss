@@ -115,7 +115,7 @@
     span {
       color: var(--color-white);
       @include g.font-gruppo;
-      font-size: 28px;
+      @include g.font-rem(28);
       font-weight: 400;
     }
 

@@ -9,6 +9,7 @@
   color-scheme: light;
 
   // ── 色（Primitive）────────
+  --color-black: #333333;
   --color-gray: #55504A;
   --color-white: #ffffff;
   --color-orange: #F7B000;
@@ -18,5 +19,5 @@
   --lh-base: 1.6;
 
   // ── transition秒数 ─────────────────────────────
-  --transition-default: 0.4s;
+  --transition-default: 0.3s;
 }

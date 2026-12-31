@@ -8,7 +8,7 @@
 //  a タグ用デフォルト（レイアウトシフトを起こさない安全な4プロパティ）
 // -------------------------------------------------------------
 $hover-transition:
-  color var(--transition-default) ease,
-  background-color var(--transition-default) ease,
-  box-shadow var(--transition-default) ease,
-  outline var(--transition-default) ease;
+  color var(--transition-default) ease-out,
+  background-color var(--transition-default) ease-out,
+  box-shadow var(--transition-default) ease-out,
+  outline var(--transition-default) ease-out;
