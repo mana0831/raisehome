@@ -521,17 +521,6 @@ body.is-fixed {
   }
 }
 
-.p-home-heading {
-  font-family: "Gruppo", sans-serif;
-  font-size: clamp(4rem, -0.902rem + 20.92vw, 10rem);
-  font-weight: 400;
-  line-height: 0.97;
-  color: var(--color-blue-gray);
-}
-.p-home-heading--light-gray {
-  color: var(--color-light-gray);
-}
-
 .p-home-main-visual {
   position: relative;
   height: 835px;
@@ -673,6 +662,50 @@ body.is-fixed {
     transform-origin: 0 100%;
   }
 }
+.p-home-heading {
+  font-family: "Gruppo", sans-serif;
+  font-size: clamp(4rem, -0.902rem + 20.92vw, 10rem);
+  font-weight: 400;
+  line-height: 0.97;
+  color: var(--color-blue-gray);
+  margin-block-end: 40px;
+}
+@media (width < 1024px) {
+  .p-home-heading {
+    margin-block-end: 48px;
+  }
+}
+@media (width < 768px) {
+  .p-home-heading {
+    margin-block-end: 40px;
+  }
+}
+.p-home-heading--light-gray {
+  color: var(--color-light-gray);
+}
+
+.p-home-service-lead {
+  inline-size: min(680px, 100%);
+  margin-inline: auto;
+}
+.p-home-service-lead__title {
+  text-align: center;
+  font-size: clamp(1.75rem, 1.546rem + 0.87vw, 2rem);
+  font-weight: 500;
+  line-height: 1.75;
+  margin-block-end: 24px;
+}
+@media (width < 768px) {
+  .p-home-service-lead__title {
+    line-height: 1.5;
+  }
+}
+.p-home-service-lead__text {
+  font-size: var(--fs-base);
+  line-height: 1.75;
+  text-align: center;
+}
+
 /* ==========================================================================
   Utility
 ========================================================================== */

@@ -3,6 +3,7 @@
 .p-home {
   background-color: var(--color-white);
 
+  // .p-home__section
   &__section {
     padding-block: 56px 96px;
 
@@ -12,18 +13,6 @@
   }
 }
 
-.p-home-heading {
-  @include g.font-gruppo;
-  font-size: clamp(4rem, -0.902rem + 20.92vw, 10rem);
-  font-weight: 400;
-  line-height: 0.97; // Figmaの高さ155px ÷ 文字160px
-  color: var(--color-blue-gray);
-
-  // .p-home-heading--light-gray
-  &--light-gray {
-    color: var(--color-light-gray);
-  }
-}
 
 .p-home-main-visual {
   position: relative;
@@ -181,4 +170,59 @@
     transform: scale(1, 0);
     transform-origin: 0 100%;
   }
+}
+
+
+.p-home-heading {
+  @include g.font-gruppo;
+  font-size: clamp(4rem, -0.902rem + 20.92vw, 10rem);   // スマホ64px、PC160px、幅375〜834px
+  font-weight: 400;
+  line-height: 0.97; // Figmaの高さ155px ÷ 文字160px
+  color: var(--color-blue-gray);
+  margin-block-end: 40px;
+
+  @include g.mq(lg, max) {
+    margin-block-end: 48px;
+  }
+
+  @include g.mq(md, max) {
+    margin-block-end: 40px;
+  }
+
+  // .p-home-heading--light-gray
+  &--light-gray {
+    color: var(--color-light-gray);
+  }
+}
+
+// SERVICE
+// .p-home-service {}
+
+.p-home-service-lead{
+  inline-size: min(680px, 100%);
+  margin-inline: auto;
+
+  // .p-home-service-lead__title
+  &__title{
+    text-align: center;
+    font-size: clamp(1.75rem, 1.546rem + 0.87vw, 2rem);
+    font-weight: 500;
+    line-height: 1.75;
+    margin-block-end: 24px;
+
+    @include g.mq(md, max) {
+      line-height: 1.5;
+    }
+  }
+
+  // .p-home-service-lead__text
+  &__text {
+    font-size: var(--fs-base);
+    line-height: 1.75;
+    text-align: center;
+  }
+}
+
+.p-home-service-menu {
+
 }
