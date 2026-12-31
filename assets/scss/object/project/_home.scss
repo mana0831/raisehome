@@ -4,14 +4,19 @@
   background-color: var(--color-white);
 
   &__section {
-    padding-block: 50px 96px;
+    padding-block: 56px 96px;
+
+    @include g.mq(md, max) {
+      padding-block: 40px 56px;
+    }
   }
 }
 
 .p-home-heading {
   @include g.font-gruppo;
-  @include g.font-rem(160);
+  font-size: clamp(4rem, -0.902rem + 20.92vw, 10rem);
   font-weight: 400;
+  line-height: 0.97; // Figmaの高さ155px ÷ 文字160px
   color: var(--color-blue-gray);
 
   // .p-home-heading--light-gray

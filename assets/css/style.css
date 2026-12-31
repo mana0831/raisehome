@@ -513,13 +513,19 @@ body.is-fixed {
   background-color: var(--color-white);
 }
 .p-home__section {
-  padding-block: 50px 96px;
+  padding-block: 56px 96px;
+}
+@media (width < 768px) {
+  .p-home__section {
+    padding-block: 40px 56px;
+  }
 }
 
 .p-home-heading {
   font-family: "Gruppo", sans-serif;
-  font-size: 10rem;
+  font-size: clamp(4rem, -0.902rem + 20.92vw, 10rem);
   font-weight: 400;
+  line-height: 0.97;
   color: var(--color-blue-gray);
 }
 .p-home-heading--light-gray {
