@@ -3,20 +3,31 @@
 .p-home {
   background-color: var(--color-white);
 
-  // .p-home__section
   &__section {
+    padding-block: 50px 96px;
+  }
+}
 
+.p-home-heading {
+  @include g.font-gruppo;
+  @include g.font-rem(160);
+  font-weight: 400;
+  color: var(--color-blue-gray);
+
+  // .p-home-heading--light-gray
+  &--light-gray {
+    color: var(--color-light-gray);
   }
 }
 
 .p-home-main-visual {
   position: relative;
-  height: 640px;
+  height: 835px;
   width: 100%;
   overflow: hidden;
 
-  @include g.mq(lg, max) {
-    height: 835px;
+  @include g.mq(md, max) {
+    height: 640px;
   }
 
   .swiper {
@@ -102,7 +113,7 @@
       height: 120px;
       position: absolute;
       top: 70%;
-      right: -126px;
+      right: -120px;
     }
   }
 

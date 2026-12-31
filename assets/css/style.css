@@ -15,11 +15,22 @@
   color-scheme: light;
   --color-black: #333333;
   --color-gray: #55504A;
+  --color-light-gray: #A09A93;
+  --color-blue-gray: #D5DDED;
   --color-white: #ffffff;
   --color-orange: #F7B000;
   --fs-base: 1rem;
   --lh-base: 1.6;
   --transition-default: 0.3s;
+  --container-inline-padding: 32px;
+}
+@media (width < 768px) {
+  :root {
+    --container-inline-padding: 20px;
+  }
+}
+:root {
+  --content-w-base: 1080px;
 }
 
 /*! @acab/reset.css */
@@ -431,6 +442,13 @@ body.is-fixed {
   width: 100%;
 }
 
+.l-container {
+  --_inner-width: calc(var(--content-w-base) + (var(--container-inline-padding) * 2));
+  inline-size: min(var(--_inner-width), 100%);
+  margin-inline: auto;
+  padding-inline: var(--container-inline-padding);
+}
+
 /* ==========================================================================
   Component
 ========================================================================== */
@@ -494,15 +512,29 @@ body.is-fixed {
 .p-home {
   background-color: var(--color-white);
 }
+.p-home__section {
+  padding-block: 50px 96px;
+}
+
+.p-home-heading {
+  font-family: "Gruppo", sans-serif;
+  font-size: 10rem;
+  font-weight: 400;
+  color: var(--color-blue-gray);
+}
+.p-home-heading--light-gray {
+  color: var(--color-light-gray);
+}
+
 .p-home-main-visual {
   position: relative;
-  height: 640px;
+  height: 835px;
   width: 100%;
   overflow: hidden;
 }
-@media (width < 1024px) {
+@media (width < 768px) {
   .p-home-main-visual {
-    height: 835px;
+    height: 640px;
   }
 }
 .p-home-main-visual .swiper {
@@ -577,7 +609,7 @@ body.is-fixed {
   height: 120px;
   position: absolute;
   top: 70%;
-  right: -126px;
+  right: -120px;
 }
 .p-home-main-visual__scroll {
   position: absolute;

@@ -11,8 +11,12 @@
   // ── 色（Primitive）────────
   --color-black: #333333;
   --color-gray: #55504A;
+  --color-light-gray: #A09A93;
+  --color-blue-gray: #D5DDED;
   --color-white: #ffffff;
   --color-orange: #F7B000;
+
+
 
   // ── 文字サイズ（本文・下層ページ共通）────────────────────
   --fs-base: 1rem; // 本文・リスト・テーブル
@@ -20,4 +24,13 @@
 
   // ── transition秒数 ─────────────────────────────
   --transition-default: 0.3s;
+
+  // ── 余白（本文・下層ページ共通）────────────────────
+  --container-inline-padding: 32px;
+  @include g.mq(md, max) {
+    --container-inline-padding: 20px;
+  }
+
+  // ── セクション系 ────────────────────────
+  --content-w-base: 1080px; // 標準コンテンツ（デフォルト）
 }

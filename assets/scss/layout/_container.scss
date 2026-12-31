@@ -9,3 +9,10 @@
 .l-main {
   width: 100%;
 }
+
+.l-container {
+  --_inner-width: calc(var(--content-w-base) + (var(--container-inline-padding) * 2));    // デフォルト：1080px
+  inline-size: min(var(--_inner-width), 100%);
+  margin-inline: auto;
+  padding-inline: var(--container-inline-padding);
+}
