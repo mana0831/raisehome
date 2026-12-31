@@ -1,5 +1,4 @@
-@use "sass:map";
-@use "../global" as g;
+@use "../global/index" as g;
 
 /* header
   ----------------------------------------------------------------- */
@@ -11,7 +10,7 @@
   width: 100%;
   z-index: 3;
   background-color: rgb(255  255  255 / 70%);
-  transition: background-color 0.4s ease;
+  transition: g.$hover-transition;
 
   &.is-active {
     background-color: transparent;
@@ -40,7 +39,7 @@
     height: 28px;
     opacity: 1;
     transform: translateY(0);
-    transition: opacity 0.4s ease, transform 0.4s ease;
+    transition: g.$hover-transition;
 
     @include g.mq(lg, max) {
       margin-left: 27px;
@@ -66,7 +65,7 @@
     display: block;
 
     &:hover {
-      transition: all g.$hover-transition ease;
+      transition: g.$hover-transition;
       opacity: 0.8;
     }
   }
@@ -84,7 +83,7 @@
     height: 100vh;
     background-color: rgb(255  255  255 / 90%);
     transform: translateX(100%); /* ← 画面外 */
-    transition: transform 0.4s ease;
+    transition: g.$hover-transition;
     backface-visibility: hidden;  // safari対策
     will-change: transform;   // safari対策
 
@@ -121,7 +120,6 @@
   &__link {
     display: block;
     color: var(--color-gray);
-    @include g.NotoSansJP;
     font-size: 16px;
     line-height: 1.625;
     font-weight: 400;
@@ -138,7 +136,7 @@
 
     &:hover {
       background-color: var(--color-white);
-      transition: all g.$hover-transition ease;
+      transition: g.$hover-transition;
     }
 
     // l-header-nav__link--contact

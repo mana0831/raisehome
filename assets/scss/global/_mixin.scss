@@ -1,17 +1,16 @@
-@use 'sass:math';
 @use "sass:map";
 
 /* 共通mixin
 ----------------------------------------------------------------- */
 // -------------------------------------------------------------
 //  ブレークポイント定義
-//  xxs : 極狭sp用（独自）
-//  xs  : spカンプ375px以下の調整用（独自）
+//  xxs : 極狭sp用（独自） - 320px以下では、ロゴ（約229px）とメニューボタン（56px）が窮屈になる
+//  xs  : spカンプ（独自） - 375px以下では、ロゴ（約254px）とボタンの間がほとんどなくなる
 //  sm  : 大きめのsp用（Tailwind）
 //  md  : スマホ / タブレットの境目（Tailwind）
-//  lg  : タブレット / PCの境目（Tailwind）
-//  xl  : pc用（Tailwind）
-//  xxl : PCカンプの幅（独自）
+//  lg  : タブレット / PCの境目（Tailwind） - 中身の幅1080pxが収まらなくなったあとの切り替え
+//  xl  : pc用（Tailwind） - 中身1080px＋左右の余白60pxずつ。これより狭いと余白が減り始める
+//  xxl : PCカンプの幅（独自） - ヘッダーの最大幅。広い画面だけ調整したいとき用
 //  menu-change : ハンバーガーメニューの切り替え（独自）
 // -------------------------------------------------------------
 $mq-breakpoints: (
@@ -20,9 +19,8 @@ $mq-breakpoints: (
   'sm': 640px,
   'md': 768px,
   'lg': 1024px,
-  'xl': 1280px,
+  'xl': 1200px,
   'xxl': 1440px,
-  'laptop': 1670px,
   'menu-change': 768px,
 ) !default;
 
@@ -51,131 +49,6 @@ $mq-breakpoints: (
       @content;
     }
   }
-}
-
-// -------------------------------------------------------------
-//  値変換・fluid値の基準
-// -------------------------------------------------------------
-// -------------------------------------------------------------
-//  $base-viewport: 1440
-//  ＝ フルードタイポグラフィが「最大値に到達する画面幅」
-// -------------------------------------------------------------
-$root-font-size: 16 !default;
-$base-viewport: 1440 !default;
-$min-viewport: 375 !default;
-
-// -------------------------------------------------------------
-//  px-to-rem：単位なしのpx相当値をremへ変換
-//  font-size: px-to-rem(24);
-//  gap: px-to-rem(24);
-// -------------------------------------------------------------
-@function px-to-rem($px) {
-  @if math.is-unitless($px)==false {
-    @error "px-to-rem(): 単位なしの数値で渡してください。例）px-to-rem(24)";
-  }
-
-  @return math.div($px, $root-font-size) * 1rem;
-}
-
-// -------------------------------------------------------------
-//  form-font-size：フォーム部品の最小サイズを保証
-//  iOS Safari は 16px 未満でフォーカス時に自動ズームするため、
-//  下限を 16px（1rem）で固定する
-//
-//  @include form-font-size;           // 常に 16px
-//  @include form-font-size(16, 18);   // 16〜18px で可変（下限は 16px を保証）
-//
-//  例）
-//  input, textarea, select {
-//    @include g.form-font-size;
-//  }
-// -------------------------------------------------------------
-@mixin form-font-size($preferred-min: 16, $max: null) {
-  @if $max ==null {
-    font-size: max(1rem, #{px-to-rem($preferred-min)});
-  }
-
-  @else {
-    font-size: max(1rem, #{fluid-clamp($preferred-min, $max)});
-  }
-}
-
-// -------------------------------------------------------------
-//  fluid-clamp：レスポンシブな長さを返す
-//  指定した2つの画面幅の間でなめらかに変化する
-//
-//  @param $min          最小値（px数値）
-//  @param $max          最大値（px数値）
-//  @param $minViewport  最小値になる画面幅（デフォルト: 375）
-//  @param $maxViewport  最大値になる画面幅（デフォルト: 1440）
-//
-//  font-size: px-to-rem(24);       // 固定
-//  font-size: fluid-clamp(14, 24);      // レスポンシブ（デフォルト viewport）
-//  font-size: fluid-clamp(14, 24, 375, 1440);  // viewport を明示
-//  margin-block-start: g.flow-space(g.fluid-clamp(40, 80));
-// -------------------------------------------------------------
-@function fluid-clamp($min,
-  $max,
-  $minViewport: $min-viewport,
-  $maxViewport: $base-viewport) {
-  @if math.is-unitless($min)==false or math.is-unitless($max)==false {
-    @error "fluid-clamp(): 単位なしの数値で渡してください。例）fluid-clamp(16, 18)";
-  }
-
-  @if $min >$max {
-    @error "fluid-clamp(): $min (#{$min}) が $max (#{$max}) を超えています。clamp() が破綻します。";
-  }
-
-  // 最小＝最大なら clamp 不要。固定値を返す
-  @if $min ==$max {
-    @return px-to-rem($min);
-  }
-
-  @if math.is-unitless($minViewport)==false or math.is-unitless($maxViewport)==false {
-    @error "fluid-clamp(): ビューポートは単位なしの数値で渡してください。例）fluid-clamp(16, 18, 375, 1440)";
-  }
-
-  @if $minViewport >=$maxViewport {
-    @error "fluid-clamp(): $minViewport は $maxViewport より小さくしてください。";
-  }
-
-  $vwScale: math.div($max - $min, $maxViewport - $minViewport);
-  $baseOffset: $min - $minViewport * $vwScale;
-  $minRem: math.div($min, $root-font-size);
-  $maxRem: math.div($max, $root-font-size);
-  $baseOffsetRem: math.div($baseOffset, $root-font-size);
-  $vwPercent: $vwScale * 100;
-
-  @return clamp(#{$minRem}rem,
-    #{$baseOffsetRem}rem + #{$vwPercent}vw,
-    #{$maxRem}rem);
-}
-
-// -------------------------------------------------------------
-//  line-height
-//  @include line-height(18, 42);
-// -------------------------------------------------------------
-@mixin line-height($px, $height) {
-  line-height: math.div($height, $px);
-}
-
-// -------------------------------------------------------------
-//  letter-spacing
-//  @include letter-spacing(50);  → 50/1000 = 0.05em
-// -------------------------------------------------------------
-@mixin letter-spacing($spacing) {
-  letter-spacing: math.div($spacing, 1000) * 1em;
-}
-
-// -------------------------------------------------------------
-//  絶対配置中央揃え
-//  @include center-pos;
-// -------------------------------------------------------------
-@mixin center-pos {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  transform: translate(-50%, -50%);
 }
 
 // -------------------------------------------------------------

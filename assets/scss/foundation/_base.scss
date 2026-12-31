@@ -1,20 +1,7 @@
-@use "sass:map";
 @use "../global/index" as g;
 
 /* base
   ----------------------------------------------------------------- */
-html {
-  // アンカーリンク用のスムーススクロール。
-  // 注意：JSの scrollTo にも既定値として効くため、
-  // JS側でスクロールするときは必ず behavior を明示すること
-  scroll-behavior: smooth;
-  scroll-padding-top: var(--layout-scroll-padding-top);
-
-  @media (prefers-reduced-motion: reduce) {
-    scroll-behavior: auto;
-  }
-}
-
 :where(body) {
   @include g.NotoSansJP;
   -webkit-font-smoothing: antialiased;
@@ -27,12 +14,7 @@ html {
 :where(a) {
   text-underline-offset: 0.8ex;
   text-decoration-thickness: 1px;
-  color: var(--color-main);
   transition: g.$hover-transition;
-
-  @include g.hover {
-    color: var(--color-main-hover);
-  }
 }
 
 :where(img) {
@@ -47,21 +29,4 @@ body.is-fixed {
   overflow: hidden;
   inline-size: 100%;
   block-size: 100vh;
-}
-
-.skip-link {
-  display: block;
-  margin: -1px;
-  inline-size: 1px;
-  block-size: 1px;
-  background: var(--color-white);
-  line-height: 1.5;
-  text-align: center;
-  overflow: hidden;
-
-  &:focus {
-    inline-size: auto;
-    block-size: auto;
-    margin: 0;
-  }
 }

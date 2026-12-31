@@ -13,31 +13,12 @@
 ========================================================================== */
 :root {
   color-scheme: light;
-  --color-black: #333333;
   --color-gray: #55504A;
   --color-white: #ffffff;
   --color-orange: #F7B000;
-  --color-main: var(--color-gray);
-  --color-main-hover: var(--color-orange);
-  --line-height-none: 1;
-  --fs-base: clamp(0.875rem, 0.8309859155rem + 0.1877934272vw, 1rem);
+  --fs-base: 1rem;
   --lh-base: 1.6;
-  --fs-sm: clamp(0.8125rem, 0.7904929577rem + 0.0938967136vw, 0.875rem);
-  --lh-sm: 1.6;
   --transition-default: 0.4s;
-  --transition-fast: 0.2s;
-  --transition-slow: 0.6s;
-  --transition-hamburger: 0.3s;
-  --transition-nav: 0.6s;
-  --header-height: 64px;
-  --layout-scroll-offset: 20px;
-  --layout-scroll-padding-top: calc(var(--header-height) + var(--layout-scroll-offset));
-}
-@media (width < 768px) {
-  :root {
-    --header-height: 56px;
-    --layout-scroll-offset: 20px;
-  }
 }
 
 /*! @acab/reset.css */
@@ -253,20 +234,8 @@
 }
 /* base
   ----------------------------------------------------------------- */
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: var(--layout-scroll-padding-top);
-}
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
 :where(body) {
   font-family: "Noto Sans JP", sans-serif;
-  font-style: normal;
-  font-weight: 400;
   -webkit-font-smoothing: antialiased;
   font-feature-settings: "palt";
   color: var(--color-gray);
@@ -277,16 +246,7 @@ html {
 :where(a) {
   text-underline-offset: 0.8ex;
   text-decoration-thickness: 1px;
-  color: var(--color-main);
-  transition: 0.3s;
-}
-:where(a):focus-visible {
-  color: var(--color-main-hover);
-}
-@media (any-hover: hover) {
-  :where(a):hover {
-    color: var(--color-main-hover);
-  }
+  transition: color var(--transition-default) ease, background-color var(--transition-default) ease, box-shadow var(--transition-default) ease, outline var(--transition-default) ease;
 }
 
 :where(img) {
@@ -302,22 +262,6 @@ body.is-fixed {
   block-size: 100vh;
 }
 
-.skip-link {
-  display: block;
-  margin: -1px;
-  inline-size: 1px;
-  block-size: 1px;
-  background: var(--color-white);
-  line-height: 1.5;
-  text-align: center;
-  overflow: hidden;
-}
-.skip-link:focus {
-  inline-size: auto;
-  block-size: auto;
-  margin: 0;
-}
-
 /* ==========================================================================
   Layout
 ========================================================================== */
@@ -330,7 +274,7 @@ body.is-fixed {
   width: 100%;
   z-index: 3;
   background-color: rgba(255, 255, 255, 0.7);
-  transition: background-color 0.4s ease;
+  transition: color var(--transition-default) ease, background-color var(--transition-default) ease, box-shadow var(--transition-default) ease, outline var(--transition-default) ease;
 }
 .l-header.is-active {
   background-color: transparent;
@@ -354,7 +298,7 @@ body.is-fixed {
   height: 28px;
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  transition: color var(--transition-default) ease, background-color var(--transition-default) ease, box-shadow var(--transition-default) ease, outline var(--transition-default) ease;
 }
 @media (width < 1024px) {
   .l-header__logo {
@@ -382,7 +326,7 @@ body.is-fixed {
   display: block;
 }
 .l-header__logo-link:hover {
-  transition: all 0.3s ease;
+  transition: color var(--transition-default) ease, background-color var(--transition-default) ease, box-shadow var(--transition-default) ease, outline var(--transition-default) ease;
   opacity: 0.8;
 }
 
@@ -398,7 +342,7 @@ body.is-fixed {
     height: 100vh;
     background-color: rgba(255, 255, 255, 0.9);
     transform: translateX(100%); /* ← 画面外 */
-    transition: transform 0.4s ease;
+    transition: color var(--transition-default) ease, background-color var(--transition-default) ease, box-shadow var(--transition-default) ease, outline var(--transition-default) ease;
     backface-visibility: hidden;
     will-change: transform;
   }
@@ -431,9 +375,6 @@ body.is-fixed {
 .l-header-nav__link {
   display: block;
   color: var(--color-gray);
-  font-family: "Noto Sans JP", sans-serif;
-  font-style: normal;
-  font-weight: 400;
   font-size: 16px;
   line-height: 1.625;
   font-weight: 400;
@@ -451,7 +392,7 @@ body.is-fixed {
 }
 .l-header-nav__link:hover {
   background-color: var(--color-white);
-  transition: all 0.3s ease;
+  transition: color var(--transition-default) ease, background-color var(--transition-default) ease, box-shadow var(--transition-default) ease, outline var(--transition-default) ease;
 }
 .l-header-nav__link--contact {
   background-color: var(--color-gray);
@@ -461,8 +402,10 @@ body.is-fixed {
   background-color: var(--color-orange);
 }
 
+/* 共通レイアウト
+  ----------------------------------------------------------------- */
 .l-wrapper {
-  width: 100%;
+  position: relative;
 }
 
 .l-main {
@@ -598,11 +541,8 @@ body.is-fixed {
 }
 .p-home-main-visual__title {
   position: relative;
-  font-family: "Noto Sans JP", sans-serif;
-  font-style: normal;
-  font-weight: 400;
   color: var(--color-gray);
-  font-size: 48px;
+  font-size: clamp(1.75rem, 0.557rem + 5.09vw, 3rem);
   line-height: 1.4791666667;
   font-weight: 700;
   text-align: center;
@@ -629,8 +569,6 @@ body.is-fixed {
 .p-home-main-visual__scroll span {
   color: var(--color-white);
   font-family: "Gruppo", sans-serif;
-  font-style: normal;
-  font-weight: 400;
   font-size: 28px;
   font-weight: 400;
 }

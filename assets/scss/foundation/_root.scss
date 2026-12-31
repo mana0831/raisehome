@@ -5,54 +5,18 @@
   Foundation
 ========================================================================== */
 :root {
-  // ダークモードには対応しない（2026-11-10 決定）。OSがダークモードでもライト表示に固定する。
+  // ダークモードには対応しない。OSがダークモードでもライト表示に固定する。
   color-scheme: light;
 
   // ── 色（Primitive）────────
-  --color-black: #333333;
   --color-gray: #55504A;
   --color-white: #ffffff;
   --color-orange: #F7B000;
 
-  // ── 色（Semantic）────────
-  --color-main: var(--color-gray);
-  --color-main-hover: var(--color-orange);
-
-  // ── 色（Component）────────
-
-  // ── 文字の太さ ────────────────────────
-  // --font-weight-ja-normal: 400;
-  // --font-weight-en-normal: 400;
-  // --font-weight-ja-medium: 500;
-  // --font-weight-ja-bold: 700;
-  // --font-weight-en-bold: 700;
-  // --font-weight-heading: 500;
-  // --font-weight-heading-bold: 700;
-
-  // ── 文字 ────────────────────────
-  --line-height-none: 1;
-
   // ── 文字サイズ（本文・下層ページ共通）────────────────────
-  --fs-base: #{g.fluid-clamp(14, 16)}; // 本文・リスト・テーブル
+  --fs-base: 1rem; // 本文・リスト・テーブル
   --lh-base: 1.6;
-  --fs-sm: #{g.fluid-clamp(13, 14)}; // 小さい文字（注釈・キャプション等）
-  --lh-sm: 1.6;
-
 
   // ── transition秒数 ─────────────────────────────
   --transition-default: 0.4s;
-  --transition-fast: 0.2s;
-  --transition-slow: 0.6s;
-  --transition-hamburger: 0.3s;
-  --transition-nav: 0.6s;
-
-  // ── ヘッダー ─────────────────────────────
-  --header-height: 64px;
-  --layout-scroll-offset: 20px; // PC：ヘッダー高さ + 余白(20px)
-  --layout-scroll-padding-top: calc(var(--header-height) + var(--layout-scroll-offset));
-
-  @include g.mq(menu-change, max) {
-    --header-height: 56px;
-    --layout-scroll-offset: 20px; // モバイル：ヘッダー高さ + 余白(20px)
-  }
 }

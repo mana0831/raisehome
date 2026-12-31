@@ -1,4 +1,3 @@
-@use "sass:map";
 @use "../../global" as g;
 
 .p-home {
@@ -86,9 +85,8 @@
   // p-home-main-visual__title
   &__title {
     position: relative;
-    @include g.NotoSansJP;
     color: var(--color-gray);
-    font-size: 48px;
+    font-size: clamp(1.75rem, 0.557rem + 5.09vw, 3rem);
     line-height: calc((142/2)/48);
     font-weight: 700;
     text-align: center;
