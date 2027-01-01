@@ -104,4 +104,15 @@
     mask-repeat: no-repeat;
     mask-position: center;
   }
+
+  &--gray {
+    border: none;
+    background-color: var(--color-gray);
+    color: var(--color-white);
+    min-height: 47px;
+
+    @include g.hover {
+      background-color: var(--color-orange);
+    }
+  }
 }

@@ -17,10 +17,21 @@
       padding-block: 40px 56px;
     }
 
+    // .p-home-section--works
     &--works {
       background-image:
         linear-gradient(rgb(255 255 255 / 40%), rgb(255 255 255 / 40%)),
         url("../images/top/bg_works.jpg");
+
+      background-repeat: no-repeat;
+      background-position: center;
+      background-position: top;
+      background-size: cover;
+    }
+
+    // .p-home-section--contact
+    &--contact {
+      background-image: url("../images/top/bg_contact.png");
       background-repeat: no-repeat;
       background-position: center;
       background-position: top;
@@ -297,7 +308,6 @@
     margin-block-start: 40px;
   }
 
-
   // .p-home-company-linklist__item
   &__item {
     flex: 1;
@@ -305,7 +315,55 @@
 
     @include g.mq(md, max) {
       width: 100%;
-
     }
+  }
+}
+
+
+// CONTACT
+.p-home-contact-box {
+  text-align: center;
+  inline-size: min(600px, 100%);
+  background-color: rgb(255 255 255 / 70%);
+  padding: 48px 76px;
+  margin-inline: auto;
+
+  @include g.mq(md, max) {
+    padding-inline: 16px;
+  }
+
+  // .p-home-contact-box__title
+  &__title {
+    @include g.font-rem(36);
+    font-weight: 700;
+    line-height: 1.47;
+    margin-block-end: 32px;
+    letter-spacing: 0.18em;
+
+    @include g.mq(md, max) {
+      @include g.font-rem(32);
+    }
+  }
+  // .p-home-contact-box__title-br
+  &__title-br {
+    display: none;
+
+    @include g.mq(md, max) {
+      display: block;
+    }
+
+  }
+
+  // .p-home-contact-box__text
+  &__text {
+    font-size: var(--fs-base);
+    line-height: 1.5;
+    margin-block-end: 32px;
+  }
+
+  // .p-home-contact-box__button-wrap
+  &__button-wrap {
+    max-width: 220px;
+    margin-inline: auto;
   }
 }

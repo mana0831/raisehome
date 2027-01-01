@@ -554,6 +554,20 @@ body.is-fixed {
   mask-repeat: no-repeat;
   mask-position: center;
 }
+.c-button--gray {
+  border: none;
+  background-color: var(--color-gray);
+  color: var(--color-white);
+  min-height: 47px;
+}
+.c-button--gray:focus-visible {
+  background-color: var(--color-orange);
+}
+@media (any-hover: hover) {
+  .c-button--gray:hover {
+    background-color: var(--color-orange);
+  }
+}
 
 /* ==========================================================================
   Project
@@ -578,6 +592,13 @@ body.is-fixed {
 }
 .p-home-section--works {
   background-image: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), url("../images/top/bg_works.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-position: top;
+  background-size: cover;
+}
+.p-home-section--contact {
+  background-image: url("../images/top/bg_contact.png");
   background-repeat: no-repeat;
   background-position: center;
   background-position: top;
@@ -840,6 +861,48 @@ body.is-fixed {
   .p-home-company-linklist__item {
     width: 100%;
   }
+}
+
+.p-home-contact-box {
+  text-align: center;
+  inline-size: min(600px, 100%);
+  background-color: rgba(255, 255, 255, 0.7);
+  padding: 48px 76px;
+  margin-inline: auto;
+}
+@media (width < 768px) {
+  .p-home-contact-box {
+    padding-inline: 16px;
+  }
+}
+.p-home-contact-box__title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.47;
+  margin-block-end: 32px;
+  letter-spacing: 0.18em;
+}
+@media (width < 768px) {
+  .p-home-contact-box__title {
+    font-size: 2rem;
+  }
+}
+.p-home-contact-box__title-br {
+  display: none;
+}
+@media (width < 768px) {
+  .p-home-contact-box__title-br {
+    display: block;
+  }
+}
+.p-home-contact-box__text {
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  margin-block-end: 32px;
+}
+.p-home-contact-box__button-wrap {
+  max-width: 220px;
+  margin-inline: auto;
 }
 
 .p-home-main-visual {
