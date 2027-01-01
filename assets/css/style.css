@@ -542,6 +542,8 @@ body.is-fixed {
   line-height: 0.97;
   color: var(--color-blue-gray);
   margin-block-end: 40px;
+  margin-inline-start: -7px;
+  white-space: nowrap;
 }
 @media (width < 1024px) {
   .p-home-heading {
@@ -551,6 +553,8 @@ body.is-fixed {
 @media (width < 768px) {
   .p-home-heading {
     margin-block-end: 40px;
+    margin-inline-start: 0;
+    white-space: normal;
   }
 }
 .p-home-heading--light-gray {
@@ -588,7 +592,7 @@ body.is-fixed {
 @media (width < 768px) {
   .p-home-service-menu {
     flex-direction: column;
-    row-gap: 25.77px;
+    row-gap: 25px;
   }
 }
 .p-home-service-menu__item {
@@ -698,6 +702,90 @@ body.is-fixed {
     background-color: var(--color-orange);
     border-radius: 24px;
   }
+}
+
+.p-home-company-content {
+  display: flex;
+  align-items: flex-start;
+  column-gap: clamp(1.519rem, -2.788rem + 8.26vw, 2.5rem);
+}
+@media (width < 1024px) {
+  .p-home-company-content {
+    column-gap: 24px;
+  }
+}
+@media (width < 768px) {
+  .p-home-company-content {
+    flex-direction: column;
+    row-gap: 40px;
+  }
+}
+.p-home-company-content__img {
+  flex: 560;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 560/335;
+  object-fit: cover;
+}
+@media (width < 1024px) {
+  .p-home-company-content__img {
+    flex: 1;
+  }
+}
+@media (width < 768px) {
+  .p-home-company-content__img {
+    width: 100%;
+  }
+}
+.p-home-company-content__block {
+  flex: 480;
+  min-width: 0;
+}
+@media (width < 1024px) {
+  .p-home-company-content__block {
+    flex: 1;
+  }
+}
+@media (width < 768px) {
+  .p-home-company-content__block {
+    width: 100%;
+  }
+}
+.p-home-company-content__title {
+  font-size: clamp(1.75rem, 1.546rem + 0.87vw, 2rem);
+  font-weight: 500;
+  line-height: 1.75;
+  margin-block-end: 24px;
+}
+.p-home-company-content__text {
+  font-size: var(--fs-base);
+  line-height: 1.75;
+  text-align: left;
+}
+
+.p-home-company-linklist {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: clamp(1.519rem, -2.788rem + 8.26vw, 2.5rem);
+  margin-block-start: 40px;
+}
+@media (width < 1024px) {
+  .p-home-company-linklist {
+    margin-block-start: 24px;
+  }
+}
+@media (width < 768px) {
+  .p-home-company-linklist {
+    flex-direction: column;
+    row-gap: 24px;
+    margin-block-start: 40px;
+  }
+}
+.p-home-company-linklist__link {
+  display: block;
+  border: 1px solid var(--color-gray);
+  text-decoration: none;
 }
 
 .p-home-main-visual {

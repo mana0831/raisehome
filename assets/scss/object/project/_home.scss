@@ -36,6 +36,8 @@
   line-height: 0.97; // Figmaの高さ155px ÷ 文字160px
   color: var(--color-blue-gray);
   margin-block-end: 40px;
+  margin-inline-start: -7px; // 文字の左のすき間の分、左にずらす
+  white-space: nowrap;
 
   @include g.mq(lg, max) {
     margin-block-end: 48px;
@@ -43,6 +45,8 @@
 
   @include g.mq(md, max) {
     margin-block-end: 40px;
+    margin-inline-start: 0;
+    white-space: normal;
   }
 
   // .p-home-heading--light-gray
@@ -85,7 +89,7 @@
 
   @include g.mq(md, max) {
     flex-direction: column;
-    row-gap: 25.77px;
+    row-gap: 25px;
   }
 
   // .p-home-service-menu__item
@@ -207,5 +211,102 @@
       background-color: var(--color-orange);
       border-radius: 24px;
     }
+  }
+}
+
+
+// COMPANY
+// .p-home-company
+
+.p-home-company-content {
+  display: flex;
+  align-items: flex-start;
+  column-gap: clamp(1.519rem, -2.788rem + 8.26vw, 2.5rem);
+
+  @include g.mq(lg, max) {
+    column-gap: 24px;
+  }
+
+  @include g.mq(md, max) {
+    flex-direction: column;
+    row-gap: 40px;
+  }
+
+  // .p-home-company-content__img
+  &__img {
+    flex: 560;
+    min-width: 0;   // 元の幅より小さく縮めることを許可する
+    height: auto;
+    aspect-ratio: 560 / 335;
+    object-fit: cover;
+
+    @include g.mq(lg, max) {
+      flex: 1;
+    }
+
+    @include g.mq(md, max) {
+      width: 100%;
+    }
+  }
+
+  // .p-home-company-content__block
+  &__block {
+    flex: 480;
+    min-width: 0;
+
+    @include g.mq(lg, max) {
+      flex: 1;
+    }
+
+
+    @include g.mq(md, max) {
+      width: 100%;
+    }
+  }
+
+  // .p-home-company-content__title
+  &__title {
+    font-size: clamp(1.75rem, 1.546rem + 0.87vw, 2rem);
+    font-weight: 500;
+    line-height: 1.75;
+    margin-block-end: 24px;
+  }
+
+  // .p-home-company__text
+  &__text {
+    font-size: var(--fs-base);
+    line-height: 1.75;
+    text-align: left;
+  }
+}
+
+.p-home-company-linklist {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: clamp(1.519rem, -2.788rem + 8.26vw, 2.5rem);
+  margin-block-start: 40px;
+
+  @include g.mq(lg, max) {
+    margin-block-start: 24px;
+  }
+
+  @include g.mq(md, max) {
+    flex-direction: column;
+    row-gap: 24px;
+    margin-block-start: 40px;
+  }
+
+
+  // .p-home-company-linklist__item
+  &__item {
+
+  }
+
+  // .p-home-company-linklist__link
+  &__link {
+    display: block;
+    border: 1px solid var(--color-gray);
+    text-decoration: none;
   }
 }
