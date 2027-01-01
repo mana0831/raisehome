@@ -527,6 +527,12 @@ body.is-fixed {
     padding-block: 40px 56px;
   }
 }
+.p-home-section--works {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), url("../images/top/bg_works 1.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
 
 .p-home-heading {
   font-family: "Gruppo", sans-serif;

@@ -16,12 +16,21 @@
     @include g.mq(md, max) {
       padding-block: 40px 56px;
     }
+
+    &--works {
+      background-image:
+        linear-gradient(rgb(255 255 255 / 40%), rgb(255 255 255 / 40%)),
+        url("../images/top/bg_works 1.png");
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
   }
 }
 
 .p-home-heading {
   @include g.font-gruppo;
-  font-size: clamp(4rem, -0.902rem + 20.92vw, 10rem);   // スマホ64px、PC160px、幅375〜834px
+  font-size: clamp(4rem, -0.902rem + 20.92vw, 10rem); // スマホ64px、PC160px、幅375〜834px
   font-weight: 400;
   line-height: 0.97; // Figmaの高さ155px ÷ 文字160px
   color: var(--color-blue-gray);
@@ -42,12 +51,12 @@
 }
 
 // SERVICE
-.p-home-service-lead{
+.p-home-service-lead {
   inline-size: min(680px, 100%);
   margin-inline: auto;
 
   // .p-home-service-lead__title
-  &__title{
+  &__title {
     text-align: center;
     font-size: clamp(1.75rem, 1.546rem + 0.87vw, 2rem);
     font-weight: 500;
@@ -87,8 +96,8 @@
 
   // .p-home-service-menu__title
   &__title {
-    font-size: clamp(1.5rem, 0.403rem + 2.11vw, 1.75rem);   // スマホ24px、PC28px、幅834〜1024px
-    line-height: 1.46;  // 41 ÷ 28 = 約1.46
+    font-size: clamp(1.5rem, 0.403rem + 2.11vw, 1.75rem); // スマホ24px、PC28px、幅834〜1024px
+    line-height: 1.46; // 41 ÷ 28 = 約1.46
     font-weight: 500;
     grid-area: 1 / 1;
     border: 1px solid var(--color-white);
@@ -111,4 +120,10 @@
     width: 100%;
     height: auto;
   }
+}
+
+// WORKS
+// .p-home-works {}
+.p-home-works-gallery {
+  
 }
