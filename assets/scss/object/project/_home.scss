@@ -9,6 +9,10 @@
   &-section {
     padding-block: 56px 96px;
 
+    @include g.mq(lg, max) {
+      padding-block: 56px 88px;
+    }
+
     @include g.mq(md, max) {
       padding-block: 40px 56px;
     }
@@ -77,15 +81,34 @@
   // .p-home-service-menu__item
   &__item {
     flex: 1;
+    display: grid;
+    place-items: center;
   }
 
   // .p-home-service-menu__title
   &__title {
+    font-size: clamp(1.5rem, 0.403rem + 2.11vw, 1.75rem);   // スマホ24px、PC28px、幅834〜1024px
+    line-height: 1.46;  // 41 ÷ 28 = 約1.46
+    font-weight: 500;
+    grid-area: 1 / 1;
     border: 1px solid var(--color-white);
-    background-color: var(--color-white);
+    background-color: rgb(255 255 255 / 70%);
+    padding: 10px 16px;
+    z-index: 1;
+
+    @include g.mq(lg, max) {
+      padding: 7.17px 11.47px;
+    }
+
+    @include g.mq(sm, max) {
+      padding: 6.44px 10.31px;
+    }
   }
 
+  // .p-home-service-menu__img
   &__img {
-
+    grid-area: 1 / 1;
+    width: 100%;
+    height: auto;
   }
 }

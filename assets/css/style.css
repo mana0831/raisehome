@@ -517,6 +517,11 @@ body.is-fixed {
 .p-home-section {
   padding-block: 56px 96px;
 }
+@media (width < 1024px) {
+  .p-home-section {
+    padding-block: 56px 88px;
+  }
+}
 @media (width < 768px) {
   .p-home-section {
     padding-block: 40px 56px;
@@ -581,11 +586,35 @@ body.is-fixed {
 }
 .p-home-service-menu__item {
   flex: 1;
+  display: grid;
+  place-items: center;
 }
 .p-home-service-menu__title {
+  font-size: clamp(1.5rem, 0.403rem + 2.11vw, 1.75rem);
+  line-height: 1.46;
+  font-weight: 500;
+  grid-area: 1/1;
   border: 1px solid var(--color-white);
-  background-color: var(--color-white);
+  background-color: rgba(255, 255, 255, 0.7);
+  padding: 10px 16px;
+  z-index: 1;
 }
+@media (width < 1024px) {
+  .p-home-service-menu__title {
+    padding: 7.17px 11.47px;
+  }
+}
+@media (width < 640px) {
+  .p-home-service-menu__title {
+    padding: 6.44px 10.31px;
+  }
+}
+.p-home-service-menu__img {
+  grid-area: 1/1;
+  width: 100%;
+  height: auto;
+}
+
 .p-home-main-visual {
   position: relative;
   height: 835px;
