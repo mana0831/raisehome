@@ -20,9 +20,10 @@
     &--works {
       background-image:
         linear-gradient(rgb(255 255 255 / 40%), rgb(255 255 255 / 40%)),
-        url("../images/top/bg_works 1.png");
-      background-position: center;
+        url("../images/top/bg_works.jpg");
       background-repeat: no-repeat;
+      background-position: center;
+      background-position: top;
       background-size: cover;
     }
   }
@@ -125,5 +126,33 @@
 // WORKS
 // .p-home-works {}
 .p-home-works-gallery {
-  
+}
+
+.p-home-works-gallery-list {
+  display: grid;
+  grid-template-columns: 370fr 345fr 345fr;
+  grid-template-rows: repeat(2, 218px);
+  gap: 8px;
+
+  @include g.mq(lg, max) {
+    grid-template-rows: repeat(2, 156px);
+    gap: 8px 5.72px;
+  }
+
+  // .p-home-works-gallery-list__item
+  &__item {
+
+    // .p-home-works-gallery-list__item--large
+    &--large {
+      grid-column: 1 / 2;
+      grid-row: 1 / 3;
+    }
+  }
+
+  // .p-home-works-gallery-list__img
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; // 枠に合わせて、はみ出す分を切り取る
+  }
 }

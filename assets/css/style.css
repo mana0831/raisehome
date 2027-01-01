@@ -528,9 +528,10 @@ body.is-fixed {
   }
 }
 .p-home-section--works {
-  background-image: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), url("../images/top/bg_works 1.png");
-  background-position: center;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), url("../images/top/bg_works.jpg");
   background-repeat: no-repeat;
+  background-position: center;
+  background-position: top;
   background-size: cover;
 }
 
@@ -619,6 +620,28 @@ body.is-fixed {
   grid-area: 1/1;
   width: 100%;
   height: auto;
+}
+
+.p-home-works-gallery-list {
+  display: grid;
+  grid-template-columns: 370fr 345fr 345fr;
+  grid-template-rows: repeat(2, 218px);
+  gap: 8px;
+}
+@media (width < 1024px) {
+  .p-home-works-gallery-list {
+    grid-template-rows: repeat(2, 156px);
+    gap: 8px 5.72px;
+  }
+}
+.p-home-works-gallery-list__item--large {
+  grid-column: 1/2;
+  grid-row: 1/3;
+}
+.p-home-works-gallery-list__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .p-home-main-visual {
