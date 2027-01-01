@@ -61,3 +61,47 @@
       }
     }
 }
+
+
+.c-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  @include g.font-rem(18);
+  font-weight: 500;
+  color: var(--color-gray);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray);
+  min-height: 42px;
+  width: 100%;
+  padding-inline: 40px;
+
+  @include g.mq(lg, max) {
+    min-height: 47px;
+  }
+
+  @include g.mq(md, max) {
+    min-height: 42px;
+  }
+
+  @include g.hover {
+    background-color: var(--color-gray);
+    color: var(--color-white);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    display: inline-block;
+    top: 50%;
+    right: 7%;
+    margin: auto;
+    width: 20px;
+    height: 5px;
+    background-color: currentColor;
+    mask: url("../images/common/icon-arrow.svg");
+    mask-repeat: no-repeat;
+    mask-position: center;
+  }
+}

@@ -258,7 +258,6 @@
       flex: 1;
     }
 
-
     @include g.mq(md, max) {
       width: 100%;
     }
@@ -289,24 +288,24 @@
 
   @include g.mq(lg, max) {
     margin-block-start: 24px;
+    row-gap: 24px;
   }
 
   @include g.mq(md, max) {
     flex-direction: column;
-    row-gap: 24px;
+    align-content: center;
     margin-block-start: 40px;
   }
 
 
   // .p-home-company-linklist__item
   &__item {
+    flex: 1;
+    max-width: 220px;
 
-  }
+    @include g.mq(md, max) {
+      width: 100%;
 
-  // .p-home-company-linklist__link
-  &__link {
-    display: block;
-    border: 1px solid var(--color-gray);
-    text-decoration: none;
+    }
   }
 }

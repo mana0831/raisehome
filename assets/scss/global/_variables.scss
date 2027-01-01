@@ -7,8 +7,9 @@
 //  transition ショートハンド
 //  a タグ用デフォルト（レイアウトシフトを起こさない安全な4プロパティ）
 // -------------------------------------------------------------
+// Figmaはease-outだが、文字と背景の色が近くなる時間を短くするためeaseにする
 $hover-transition:
-  color var(--transition-default) ease-out,
-  background-color var(--transition-default) ease-out,
-  box-shadow var(--transition-default) ease-out,
-  outline var(--transition-default) ease-out;
+  color var(--transition-default) ease,
+  background-color var(--transition-default) ease,
+  box-shadow var(--transition-default) ease,
+  outline var(--transition-default) ease;
